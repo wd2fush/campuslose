@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园流转 · 失物招领与二手交易平台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/lost">
+      <span class="brand-mark">校</span>
+      <span class="brand-text">
+        <b>校园流转</b>
+        <small>失物招领 · 二手交易</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#/lost" data-nav="lost">失物招领</a>
+      <a href="#/market" data-nav="market">二手市场</a>
+      <a href="#/admin" data-nav="admin" data-admin hidden>后台审核</a>
+      <a href="#/stats" data-nav="stats" data-admin hidden>数据看板</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="#/my">我的</a>
+      <a class="btn btn-primary" href="#/publish">+ 发布信息</a>
+      <div class="user-slot" id="userSlot"></div>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="app-shell"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>校园流转 · 校园失物招领与二手交易平台（课程项目演示版）</span>
+    <span class="muted">数据保存在本地浏览器 · 认领与交易全程留痕</span>
+  </div>
+</footer>
+
+<div class="toast-root" id="toastRoot"></div>
+<div id="modalRoot"></div>
+
+<script src="js/store.js?v=2"></script>
+<script src="js/ui.js?v=2"></script>
+<script src="js/pages.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

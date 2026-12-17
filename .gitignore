@@ -1,0 +1,14 @@
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 工具生成的临时产物
+.trae/
+.screenshots/
+.trae-html-share-packages/
+
+# 依赖与构建产物（本项目零依赖，防止误提交）
+node_modules/
+dist/

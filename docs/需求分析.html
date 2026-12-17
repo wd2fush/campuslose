@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园失物招领与二手交易平台 · 需求分析说明书</title>
+<style>
+  :root {
+    --ink: #16191d;
+    --text: #2b3238;
+    --muted: #6b747c;
+    --line: #dfe4e8;
+    --thead: #eef1f4;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px 16px 70px;
+    background: #eceff1;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 64px 72px 76px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 18px 50px -22px rgba(0, 0, 0, .28);
+  }
+
+  /* ---------- 标题 ---------- */
+  h1.doc-title {
+    font-size: 33px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.4px;
+    margin: 0 0 12px;
+  }
+
+  .doc-meta {
+    font-size: 13px;
+    color: var(--muted);
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.2px;
+    margin: 44px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 30px 0 12px;
+  }
+
+  h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 22px 0 8px;
+  }
+
+  p { margin: 0 0 14px; }
+
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+
+  strong { color: var(--ink); font-weight: 700; }
+
+  code {
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 13px;
+    background: #f2f4f6;
+    border: 1px solid #e6eaed;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: #1f4b43;
+  }
+
+  /* ---------- 表格 ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 22px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  th, td {
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--thead);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  td code { font-size: 12.5px; }
+
+  /* ---------- 提示块 ---------- */
+  .note {
+    border-left: 3px solid #0f6b5e;
+    background: #f6faf9;
+    padding: 12px 16px;
+    margin: 4px 0 20px;
+    font-size: 14.5px;
+    color: #35443f;
+  }
+
+  .note b { color: #0b5649; }
+
+  /* 状态流 */
+  .flow {
+    font-size: 13.5px;
+    color: #35443f;
+    background: #f7f9fa;
+    border: 1px dashed #d5dce1;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 6px 0 18px;
+    line-height: 2;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .flow b { color: #0b5649; }
+
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 0 7px;
+    border-radius: 4px;
+    background: #eef1f4;
+    color: #4b5762;
+    line-height: 20px;
+  }
+
+  .footer-note {
+    margin-top: 46px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .print-btn {
+    position: fixed;
+    right: 22px;
+    top: 22px;
+    z-index: 9;
+    border: 1px solid #cfd6db;
+    background: #fff;
+    color: #33404a;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+  }
+
+  .print-btn:hover { border-color: #9aa6ae; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .page { box-shadow: none; max-width: none; padding: 0; }
+    .print-btn { display: none; }
+    h2 { page-break-after: avoid; }
+    table, .flow, .note { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 34px 22px 44px; }
+    h1.doc-title { font-size: 25px; }
+    h2 { font-size: 21px; }
+    h3 { font-size: 17px; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+
+<div class="page">
+
+  <h1 class="doc-title">校园失物招领与二手交易平台 · 需求分析说明书</h1>
+
+  <div class="doc-meta">
+    <span>文档版本：V1.0</span>
+    <span>编写日期：2026-12-14</span>
+    <span>适用系统：校园流转平台（Web 端）</span>
+    <span>文档状态：已对照实现验收</span>
+  </div>
+
+  <!-- ============ 一 ============ -->
+  <h2>一、项目概述</h2>
+
+  <h3>1.1 背景</h3>
+  <p>校园里每天发生两件事：东西丢了没人知道去哪找，东西闲了不知道怎么卖。现有的做法是发群消息、贴表白墙，信息三天就沉底，认领靠喊、交易靠猜，没有任何状态流转与责任记录。</p>
+  <p>做一个校内平台，把“丢—找—认领”和“卖—买—成交”两条链路都收进系统：发布要登记，检索能筛，认领要审批，交易要留痕，违规能举报。</p>
+
+  <h3>1.2 项目目标</h3>
+  <table>
+    <thead>
+      <tr><th style="width:150px">目标</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>信息可检索</td><td>分类、校区、时间、价格多条件组合检索，不再靠刷群</td></tr>
+      <tr><td>流转可追踪</td><td>认领申请、交易订单有明确状态机，每一步有操作人、有时间</td></tr>
+      <tr><td>违规可处置</td><td>举报入口 + 后台审核，违规物品下架、用户封禁</td></tr>
+      <tr><td>数据可复盘</td><td>发布趋势、成交额、认领成功率进看板，能回答“东西找回率多少”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 范围与术语</h3>
+  <table>
+    <thead>
+      <tr><th style="width:160px">术语</th><th>定义</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>信息（Item）</td><td>平台上的一条发布记录，分为「寻物」「招领」「出售」三种类型</td></tr>
+      <tr><td>认领申请（Claim）</td><td>用户对「寻物 / 招领」信息主张所有权的申请，须经发布者核实</td></tr>
+      <tr><td>交易订单（Order）</td><td>买家对「出售」信息下单后生成，锁定商品并记录交易全过程</td></tr>
+      <tr><td>举报（Report）</td><td>用户对违规信息或违规账号的投诉，进入后台处理队列</td></tr>
+      <tr><td>流转记录（Timeline）</td><td>每条信息、申请、订单、举报上的操作日志：动作 + 操作人 + 时间 + 说明</td></tr>
+      <tr><td>范围外</td><td>在线支付、快递物流、跨校认证、实名身份核验均不在本期范围</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 二 ============ -->
+  <h2>二、用户角色与权限</h2>
+
+  <h3>2.1 角色定义</h3>
+  <table>
+    <thead>
+      <tr><th style="width:130px">角色</th><th style="width:170px">身份说明</th><th>核心诉求</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>游客</td><td>未登录访客</td><td>只看不操作：浏览、检索信息，了解平台规则</td></tr>
+      <tr><td>学生（发布者）</td><td>用学号登录的在校生</td><td>发布寻物 / 招领 / 出售信息，核实认领申请，管理自己的订单</td></tr>
+      <tr><td>学生（申请者）</td><td>用学号登录的在校生</td><td>认领他人发布的信息，购买他人发布的二手商品</td></tr>
+      <tr><td>平台管理员</td><td>后台运营账号</td><td>发布审核、举报处置、账号封禁、数据复盘</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.2 权限矩阵</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>操作</th>
+        <th style="width:78px">游客</th>
+        <th style="width:112px">学生（非本人内容）</th>
+        <th style="width:112px">学生（本人内容）</th>
+        <th style="width:84px">管理员</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>浏览 / 组合检索</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>发布信息</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>提交认领申请</td><td>✗</td><td>✓</td><td>✗（不能认领自己的）</td><td>✓</td></tr>
+      <tr><td>核实 / 通过认领申请</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+      <tr><td>下单购买</td><td>✗</td><td>✓</td><td>✗（不能买自己的）</td><td>✓</td></tr>
+      <tr><td>确认接单 / 确认完成</td><td>✗</td><td>卖家 / 买家各自操作</td><td>同左</td><td>✓（兜底）</td></tr>
+      <tr><td>下架信息</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+      <tr><td>举报违规内容 / 账号</td><td>✗</td><td>✓</td><td>✗（不能举报自己）</td><td>✓</td></tr>
+      <tr><td>审核发布、处置举报、封禁账号</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+      <tr><td>查看数据看板</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>封禁约束：</b>被管理员封禁的账号无法发布信息、提交认领与下单，登录时会被直接拦截；数据层在 <code>publish / submitClaim / createOrder</code> 中再次校验账号状态，避免仅靠前端隐藏按钮。
+  </div>
+
+  <!-- ============ 三 ============ -->
+  <h2>三、业务流程与状态机</h2>
+
+  <p>平台的四条主链路都必须“有状态、有操作人、有时间”。所有状态变化都会追加一条流转记录，不允许静默修改。</p>
+
+  <h3>3.1 发布与信息状态</h3>
+  <div class="flow">
+    待审核 <b>pending</b> → 公示中 <b>online</b> → 认领核实中 <b>claiming</b> → 已办结 <b>done</b><br>
+    　　　　　　　　　　　└→ 交易中 <b>locked</b> → 已售出 <b>sold</b><br>
+    任一状态 → 已下架 <b>offline</b>（审核驳回 / 举报成立 / 主动撤回）
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:130px">状态</th><th style="width:150px">进入条件</th><th style="width:130px">操作人</th><th>可流转至</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>待审核 <code>pending</code></td><td>学生提交发布</td><td>学生</td><td>公示中 / 已下架</td></tr>
+      <tr><td>公示中 <code>online</code></td><td>管理员审核通过</td><td>管理员</td><td>认领核实中 / 交易中 / 已下架</td></tr>
+      <tr><td>认领核实中 <code>claiming</code></td><td>收到第一条认领申请</td><td>系统自动</td><td>已办结 / 公示中（全部驳回）</td></tr>
+      <tr><td>交易中 <code>locked</code></td><td>买家下单，商品锁定</td><td>买家</td><td>已售出 / 公示中（订单取消）</td></tr>
+      <tr><td>已办结 <code>done</code></td><td>认领申请通过</td><td>发布者 / 管理员</td><td>终态</td></tr>
+      <tr><td>已售出 <code>sold</code></td><td>买家确认交易完成</td><td>买家</td><td>终态</td></tr>
+      <tr><td>已下架 <code>offline</code></td><td>审核驳回、举报成立、发布者撤回</td><td>管理员 / 发布者</td><td>终态</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 失物认领流程</h3>
+  <div class="flow">
+    浏览检索 → 打开详情 → <b>提交认领申请</b>（填写特征说明 + 联系方式）→ 信息转入「认领核实中」<br>
+    → 发布者核实 → <b>通过</b>：信息置「已办结」，其余待处理申请自动驳回<br>
+    → 发布者核实 → <b>驳回</b>：无其他待处理申请时，信息恢复「公示中」
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:130px">校验点</th><th>规则</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>身份</td><td>必须登录，被封禁账号不可提交</td></tr>
+      <tr><td>对象</td><td>只能认领「寻物 / 招领」信息，二手商品须走下单；不能认领自己发布的信息</td></tr>
+      <tr><td>状态</td><td>信息须处于「公示中 / 认领核实中」</td></tr>
+      <tr><td>防重复</td><td>同一用户对同一条信息只能有一条待处理申请</td></tr>
+      <tr><td>特征说明</td><td>不少于 10 字，作为核实依据写入流转记录</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 二手交易流程</h3>
+  <div class="flow">
+    买家下单 <b>pending</b>（商品锁定）→ 卖家确认 <b>trading</b> → 买家确认完成 <b>done</b>（商品置「已售出」）<br>
+    　　　　　　　　　　　└→ 买卖任一方取消 <b>cancelled</b>（商品恢复「在售」）
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:130px">订单状态</th><th style="width:150px">触发动作</th><th style="width:110px">操作人</th><th>连带影响</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>待卖家确认 <code>pending</code></td><td>买家下单</td><td>买家</td><td>商品由「在售」转「交易中」，不可被他人重复下单</td></tr>
+      <tr><td>交易中 <code>trading</code></td><td>卖家确认接单</td><td>卖家</td><td>约定地点与留言写入订单</td></tr>
+      <tr><td>已完成 <code>done</code></td><td>买家确认完成</td><td>买家</td><td>商品置「已售出」，成交价计入成交额</td></tr>
+      <tr><td>已取消 <code>cancelled</code></td><td>买家 / 卖家 / 管理员取消</td><td>三方任一</td><td>商品恢复「在售」；已完成订单不可取消</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 举报处置流程</h3>
+  <div class="flow">
+    用户在详情页举报 → 后台「举报处理」队列 → 管理员核实 → <b>成立</b>：下架内容 / 封禁账号<br>
+    　　　　　　　　　　　　　　　　　　　　　→ <b>不成立</b>：保留原状，记录处理说明
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:150px">举报原因</th><th style="width:150px">典型处理</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>虚假信息 / 价格欺诈 / 疑似诈骗</td><td>下架内容</td><td>核实描述与实物不符、诱导私下转账等情况</td></tr>
+      <tr><td>违禁物品</td><td>下架内容</td><td>大功率电器、管制物品等宿舍 / 校园禁用物品</td></tr>
+      <tr><td>辱骂骚扰</td><td>封禁账号</td><td>核实聊天记录后对该账号封禁，禁止再发布与交易</td></tr>
+      <tr><td>其他</td><td>按核实结果</td><td>管理员填写处理说明，结论写入举报与内容的时间线</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 四 ============ -->
+  <h2>四、功能需求</h2>
+
+  <h3>4.1 前台功能清单</h3>
+  <table>
+    <thead>
+      <tr><th style="width:74px">编号</th><th style="width:130px">模块</th><th style="width:150px">功能</th><th>需求说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>FR-01</td><td>信息检索</td><td>组合筛选</td><td>关键词（标题 / 描述 / 地点 / 发布人）+ 分类 + 校区 + 发布时间（24 小时 / 3 天 / 7 天 / 30 天）组合检索，二手市场额外支持价格区间</td></tr>
+      <tr><td>FR-02</td><td>信息检索</td><td>类型与排序</td><td>失物招领支持「全部 / 寻物 / 招领」切换；排序支持最新发布、浏览最多、价格升降序</td></tr>
+      <tr><td>FR-03</td><td>发布</td><td>发布登记</td><td>选择类型（寻物 / 招领 / 出售），填写标题、分类、校区、位置、描述、价格（出售必填）、联系方式；提交后进入待审核</td></tr>
+      <tr><td>FR-04</td><td>发布</td><td>字段校验</td><td>标题 ≥ 4 字、描述 ≥ 10 字、分类与校区必选、售价 0–5000 元；不合法时给出具体原因</td></tr>
+      <tr><td>FR-05</td><td>详情</td><td>信息展示</td><td>展示类型、状态、分类、校区、位置、价格、发布人画像（发布量 / 已办结量）、浏览数</td></tr>
+      <tr><td>FR-06</td><td>详情</td><td>流转时间线</td><td>按时间顺序展示「动作 + 操作人 + 时间 + 说明」，覆盖提交、审核、认领、下单、取消、下架全过程</td></tr>
+      <tr><td>FR-07</td><td>认领</td><td>提交认领</td><td>失物招领详情页可提交认领申请，填写不少于 10 字的特征说明</td></tr>
+      <tr><td>FR-08</td><td>认领</td><td>核实申请</td><td>发布者在详情页或「收到的认领」中通过 / 驳回，通过后信息置已办结，其余申请自动驳回</td></tr>
+      <tr><td>FR-09</td><td>交易</td><td>下单锁定</td><td>二手商品详情页下单，填写交易地点与留言；下单后商品锁定，不可被重复购买</td></tr>
+      <tr><td>FR-10</td><td>交易</td><td>订单流转</td><td>卖家确认接单、买家确认完成、双方取消；订单状态与商品状态联动</td></tr>
+      <tr><td>FR-11</td><td>治理</td><td>举报入口</td><td>详情页可举报信息（原因 + 不少于 5 字说明），同一目标避免重复待处理举报</td></tr>
+      <tr><td>FR-12</td><td>个人中心</td><td>我的</td><td>我发布的 / 收到的认领 / 我的认领 / 我买到的 / 我卖出的 / 我的举报，六个分页均可直接操作</td></tr>
+      <tr><td>FR-13</td><td>账号</td><td>登录与拦截</td><td>学号 + 密码登录，提供一键体验账号；被封禁账号登录即被拦截</td></tr>
+      <tr><td>FR-14</td><td>状态可见</td><td>状态徽章</td><td>列表与详情统一用徽章表达状态（待审核、寻找中、招领中、在售、交易中、已办结、已售出、已下架）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 后台功能清单</h3>
+  <table>
+    <thead>
+      <tr><th style="width:74px">编号</th><th style="width:130px">模块</th><th style="width:130px">功能</th><th>需求说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>BR-01</td><td>发布审核</td><td>待审核队列</td><td>按提交时间列出待审核信息，展示类型、分类、校区、价格、发布人、联系方式</td></tr>
+      <tr><td>BR-02</td><td>发布审核</td><td>通过 / 驳回</td><td>通过后信息上架；驳回须填写原因，信息下架并记录审核结论</td></tr>
+      <tr><td>BR-03</td><td>举报处理</td><td>处置队列</td><td>列出全部举报（对象、原因、说明、举报人、时间、状态），待处理项提供操作</td></tr>
+      <tr><td>BR-04</td><td>举报处理</td><td>成立 / 不成立</td><td>成立时对物品执行下架、对账号执行封禁；不成立时保留原状并记录说明</td></tr>
+      <tr><td>BR-05</td><td>用户管理</td><td>账号封禁</td><td>查看账号的发布数、订单数、状态，支持封禁与解封；管理员账号不可被操作</td></tr>
+      <tr><td>BR-06</td><td>数据看板</td><td>核心指标</td><td>累计发布、流转中数量、认领成功率、累计成交额、成交单数、平均成交周期</td></tr>
+      <tr><td>BR-07</td><td>数据看板</td><td>趋势与分布</td><td>近 7 日发布趋势（失物招领 / 二手交易分色）、分类发布分布、流转漏斗</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.3 看板指标口径</h3>
+  <table>
+    <thead>
+      <tr><th style="width:150px">指标</th><th>计算口径</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>累计发布</td><td>全部信息数（含待审核、已下架）</td></tr>
+      <tr><td>流转中</td><td>状态为 公示中 / 认领核实中 / 交易中 的信息数</td></tr>
+      <tr><td>认领成功率</td><td>已通过认领申请数 ÷ 全部认领申请数（含待处理），保留整数百分比</td></tr>
+      <tr><td>累计成交额</td><td>状态为「已完成」的订单价格之和</td></tr>
+      <tr><td>平均成交周期</td><td>已完成订单从下单到确认完成的平均天数</td></tr>
+      <tr><td>流转漏斗</td><td>发布总量 → 审核通过 → 进入流转（认领申请 + 订单）→ 成功办结（认领通过 + 完成订单）</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 五 ============ -->
+  <h2>五、数据模型</h2>
+
+  <p>系统共 5 个实体，均带流转记录字段 <code>timeline</code>；所有写操作都追加记录，不做覆盖式修改。</p>
+
+  <h4>5.1 用户 User</h4>
+  <table>
+    <thead><tr><th style="width:130px">字段</th><th style="width:130px">类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td>string</td><td>用户主键</td></tr>
+      <tr><td>studentId / name</td><td>string</td><td>学号（登录账号）与姓名</td></tr>
+      <tr><td>campus</td><td>string</td><td>所属校区，发布时默认带入</td></tr>
+      <tr><td>role</td><td>enum</td><td><code>student</code> / <code>admin</code></td></tr>
+      <tr><td>status</td><td>enum</td><td><code>active</code> / <code>banned</code>，封禁后禁止发布、认领、下单</td></tr>
+    </tbody>
+  </table>
+
+  <h4>5.2 信息 Item</h4>
+  <table>
+    <thead><tr><th style="width:130px">字段</th><th style="width:130px">类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td>string</td><td>信息编号</td></tr>
+      <tr><td>type</td><td>enum</td><td><code>lost</code> 寻物 / <code>found</code> 招领 / <code>sale</code> 出售</td></tr>
+      <tr><td>title / desc</td><td>string</td><td>标题、详细描述（含可核实特征）</td></tr>
+      <tr><td>category / campus / location</td><td>string</td><td>分类、校区、具体位置</td></tr>
+      <tr><td>price</td><td>number | null</td><td>出售价格，寻物 / 招领为 null</td></tr>
+      <tr><td>authorId / authorName</td><td>string</td><td>发布人</td></tr>
+      <tr><td>contact</td><td>string</td><td>联系方式</td></tr>
+      <tr><td>status</td><td>enum</td><td>pending / online / claiming / locked / done / sold / offline</td></tr>
+      <tr><td>timeline</td><td>array</td><td>流转记录：<code>{ at, action, by, note }</code></td></tr>
+    </tbody>
+  </table>
+
+  <h4>5.3 认领申请 Claim</h4>
+  <table>
+    <thead><tr><th style="width:130px">字段</th><th style="width:130px">类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>id / itemId</td><td>string</td><td>申请编号与关联信息</td></tr>
+      <tr><td>applicantId / applicantName</td><td>string</td><td>申请人</td></tr>
+      <tr><td>desc</td><td>string</td><td>物品特征说明（≥ 10 字），作为核实依据</td></tr>
+      <tr><td>contact</td><td>string</td><td>联系方式</td></tr>
+      <tr><td>status</td><td>enum</td><td><code>pending</code> / <code>approved</code> / <code>rejected</code></td></tr>
+      <tr><td>handledBy</td><td>string</td><td>核实人（发布者 / 管理员 / 系统）</td></tr>
+    </tbody>
+  </table>
+
+  <h4>5.4 交易订单 Order</h4>
+  <table>
+    <thead><tr><th style="width:130px">字段</th><th style="width:130px">类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>id / itemId</td><td>string</td><td>订单编号与关联商品</td></tr>
+      <tr><td>buyerId / sellerId</td><td>string</td><td>买卖双方</td></tr>
+      <tr><td>price</td><td>number</td><td>下单时锁定的成交价</td></tr>
+      <tr><td>place / note</td><td>string</td><td>约定交易地点与留言</td></tr>
+      <tr><td>status</td><td>enum</td><td><code>pending</code> / <code>trading</code> / <code>done</code> / <code>cancelled</code></td></tr>
+      <tr><td>createdAt / finishedAt</td><td>datetime</td><td>下单时间与完成时间，用于计算成交周期</td></tr>
+    </tbody>
+  </table>
+
+  <h4>5.5 举报 Report</h4>
+  <table>
+    <thead><tr><th style="width:130px">字段</th><th style="width:130px">类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td>string</td><td>举报编号</td></tr>
+      <tr><td>targetType / targetId</td><td>enum / string</td><td><code>item</code> 举报信息 / <code>user</code> 举报账号</td></tr>
+      <tr><td>reason / detail</td><td>string</td><td>举报原因（固定选项）与问题说明</td></tr>
+      <tr><td>reporterId</td><td>string</td><td>举报人</td></tr>
+      <tr><td>status</td><td>enum</td><td><code>pending</code> / <code>resolved</code>（成立）/ <code>rejected</code>（不成立）</td></tr>
+      <tr><td>handledBy / handledAt</td><td>string / datetime</td><td>处理人与处理时间</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 六 ============ -->
+  <h2>六、非功能需求</h2>
+  <table>
+    <thead>
+      <tr><th style="width:150px">类别</th><th>要求</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>性能</td><td>单页数据量在千条以内时，筛选与检索响应不超过 200 ms；列表渲染不阻塞输入（搜索输入 200 ms 防抖）</td></tr>
+      <tr><td>可追溯</td><td>发布、审核、认领、交易、举报的每一次状态变化都必须写入流转记录，包含操作人、时间与说明，且不可被前端静默篡改</td></tr>
+      <tr><td>安全</td><td>越权操作在数据层统一校验：不能认领 / 购买自己发布的内容，不能越权下架、审核、处置举报；封禁账号被拒绝写入</td></tr>
+      <tr><td>隐私</td><td>仅展示学号、姓名、校区与用户主动填写的联系方式，不采集身份证、宿舍门牌等敏感信息</td></tr>
+      <tr><td>可用性</td><td>空状态、错误提示、确认弹窗齐全；危险操作（下架、封禁、取消订单）需二次确认；状态用徽章与时间线双重表达</td></tr>
+      <tr><td>兼容性</td><td>Chrome / Edge 等现代浏览器直接运行，无需构建与依赖安装；支持 1280px 至移动端宽度的响应式布局</td></tr>
+      <tr><td>可维护性</td><td>数据层、通用组件、页面渲染、路由分离；新增状态只需扩展状态机映射与页面动作</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 七 ============ -->
+  <h2>七、技术方案与实现对照</h2>
+
+  <p>本项目采用零依赖的静态前端实现，数据持久化在浏览器 <code>localStorage</code>（键名 <code>campusflow.db.v1</code>），刷新与重开浏览器后数据仍然保留，便于课程演示与验收。</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:190px">文件</th><th>职责</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>index.html</code></td><td>页面外壳：顶栏导航、用户态、内容容器、Toast 与弹窗挂载点</td></tr>
+      <tr><td><code>css/style.css</code></td><td>设计变量与全部组件样式（卡片、徽章、表格、时间线、图表、弹窗、响应式）</td></tr>
+      <tr><td><code>js/store.js</code></td><td>数据层：实体、状态机、检索、权限校验、流转记录、统计口径、种子数据</td></tr>
+      <tr><td><code>js/ui.js</code></td><td>通用组件：Toast、Modal、确认框、原因输入框、状态徽章、格式化与转义</td></tr>
+      <tr><td><code>js/pages.js</code></td><td>页面渲染：列表、详情、发布、我的、后台、看板、登录</td></tr>
+      <tr><td><code>js/app.js</code></td><td>Hash 路由、导航态同步、统一事件代理</td></tr>
+      <tr><td><code>docs/需求分析.html</code></td><td>本文档</td></tr>
+    </tbody>
+  </table>
+
+  <h4>7.1 页面路由</h4>
+  <table>
+    <thead><tr><th style="width:190px">路由</th><th>页面</th></tr></thead>
+    <tbody>
+      <tr><td><code>#/lost</code></td><td>失物招领列表（组合检索、寻物 / 招领切换）</td></tr>
+      <tr><td><code>#/market</code></td><td>二手市场列表（价格区间、价格排序）</td></tr>
+      <tr><td><code>#/item/:id</code></td><td>信息详情与流转时间线，承载认领、下单、审核、下架、举报</td></tr>
+      <tr><td><code>#/publish</code></td><td>发布信息（三种类型动态表单）</td></tr>
+      <tr><td><code>#/my/:tab</code></td><td>个人中心六个分页</td></tr>
+      <tr><td><code>#/admin/:tab</code></td><td>后台：发布审核 / 举报处理 / 用户管理</td></tr>
+      <tr><td><code>#/stats</code></td><td>数据看板</td></tr>
+      <tr><td><code>#/login</code></td><td>登录与演示账号切换</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ 八 ============ -->
+  <h2>八、验收标准</h2>
+  <table>
+    <thead>
+      <tr><th style="width:74px">编号</th><th style="width:230px">验收点</th><th>判定方式</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>AC-01</td><td>多条件检索生效</td><td>关键词 + 分类 + 校区 + 时间组合筛选后，结果数量随之变化且全部命中条件</td></tr>
+      <tr><td>AC-02</td><td>发布必须登记与审核</td><td>学生提交后信息为「待审核」，前台列表不可见；管理员通过后才出现在列表</td></tr>
+      <tr><td>AC-03</td><td>认领需审批且留痕</td><td>提交认领后信息转「认领核实中」；通过后转「已办结」，其余申请自动驳回；时间线可见操作人与时间</td></tr>
+      <tr><td>AC-04</td><td>交易状态闭环</td><td>下单后商品「交易中」且他人无法重复下单；卖家确认、买家完成后商品「已售出」并计入成交额；取消后恢复「在售」</td></tr>
+      <tr><td>AC-05</td><td>违规可处置</td><td>举报后进入后台队列；成立时内容置「已下架」或账号置「已封禁」，该账号登录被拦截</td></tr>
+      <tr><td>AC-06</td><td>数据可复盘</td><td>看板指标与数据一致：累计发布、认领成功率、成交额、平均成交周期、近 7 日趋势</td></tr>
+      <tr><td>AC-07</td><td>越权拦截</td><td>非发布者无法核实认领，非卖家无法确认接单，非管理员无法进入后台</td></tr>
+      <tr><td>AC-08</td><td>数据持久化</td><td>刷新页面后新增信息、申请、订单与举报仍然存在</td></tr>
+    </tbody>
+  </table>
+
+  <h3>附：演示账号</h3>
+  <table>
+    <thead><tr><th style="width:150px">角色</th><th style="width:150px">账号</th><th style="width:110px">密码</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>学生</td><td>2022110101</td><td>123456</td><td>既有发布也有买卖记录，适合演示认领核实与卖家接单</td></tr>
+      <tr><td>学生</td><td>2022110233</td><td>123456</td><td>以买家 / 申请人身份演示下单与认领</td></tr>
+      <tr><td>管理员</td><td>admin</td><td>123456</td><td>演示发布审核、举报处置、封禁账号与数据看板</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>校园失物招领与二手交易平台 · 需求分析说明书 V1.0</span>
+    <span>共 8 章 · 与当前实现版本一致</span>
+  </div>
+
+</div>
+
+</body>
+</html>
