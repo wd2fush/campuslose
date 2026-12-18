@@ -38,7 +38,8 @@
         window.UI.avatar(me.name, me.avatar) +
         '<span>' + window.UI.esc(me.name) + '</span>' +
         (me.role === 'admin' ? '<span class="tag">管理员</span>' : '') +
-      '</a>';
+      '</a>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-logout title="退出当前账号，切换其他账号">退出</button>';
     } else {
       slot.innerHTML = '<a class="btn btn-ghost btn-sm" href="#/login">登录</a>';
     }
@@ -79,6 +80,19 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') window.UI.closeModal();
   });
+
+  /* 顶栏退出按钮：退出后跳到登录页，方便直接切换账号 */
+  var userSlot = document.getElementById('userSlot');
+  if (userSlot) {
+    userSlot.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-logout]') : null;
+      if (!btn) return;
+      S.logout();
+      window.UI.toast('已退出登录，可切换账号');
+      if (location.hash === '#/login') render();
+      else location.hash = '#/login';
+    });
+  }
 
   window.addEventListener('hashchange', render);
 
